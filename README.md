@@ -5,11 +5,12 @@ Page statique (HTML/CSS seuls, sans dépendance hormis les polices Google Fonts)
 
 ## Contenu
 
-- `index.html` : la page (s'adapte à l'ordinateur, la tablette et le téléphone)
+- `index.html` : la page (s'adapte à l'ordinateur, la tablette et le téléphone), avec 3 modes d'affichage au choix de la visiteuse grâce aux pastilles en haut à droite : clair (par défaut), sombre sauge et sombre bleu. La page s'ouvre en sombre sauge si l'appareil est réglé en mode sombre, et retient le choix de la visiteuse.
 - `assets/` :
   - `logo-sophralma-horizontal.svg` : logo or & sauge, signature « Une sophrologie qui vous ressemble »
   - `logo-sophralma-symbole.svg` : symbole lotus du séparateur de pied de page
   - `signature-m.svg` : signature manuscrite « M » affichée sur la page (version sauge & or sans étoile)
+  - `logo-sophralma-horizontal-sombre-sauge.svg`, `logo-sophralma-horizontal-sombre-bleu.svg`, `signature-m-sombre-sauge.svg`, `signature-m-sombre-bleu.svg` : versions pour les modes sombres (nom et M éclaircis)
   - `signatures/` : les 4 versions finales de la signature « M », en SVG et PNG transparent : `signature-m-sans-etoile` (sauge & or, usage courant), `signature-m-sans-etoile-noir` (bas des dessins du livre de coloriage), `signature-m-avec-etoile` et `signature-m-avec-etoile-noir` (grands formats)
   - `photo-magali.jpg` : photo de la section « Qui suis-je »
   - `icone-individuel.svg`, `icone-collectif.svg`, `icone-huiles-essentielles.svg` (Aroma Touch), `icone-equipes.svg` : icônes des 4 cartes
