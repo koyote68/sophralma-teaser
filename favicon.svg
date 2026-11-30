@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 34 172 172"><defs>
+<linearGradient id="or" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1 240)"><stop offset="0" stop-color="#ecd08f"/><stop offset=".5" stop-color="#cfa456"/><stop offset="1" stop-color="#ae8137"/></linearGradient>
+<radialGradient id="ame" cx="120" cy="120" r="34" fx="118" fy="114" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffaf0"/><stop offset=".35" stop-color="#f6dea3"/><stop offset=".8" stop-color="#dcb05e"/><stop offset="1" stop-color="#c4943f"/></radialGradient>
+<linearGradient id="petale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b99a"/><stop offset="1" stop-color="#6c8160"/></linearGradient>
+<linearGradient id="petale2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fa180"/><stop offset="1" stop-color="#c3cfb6"/></linearGradient>
+<radialGradient id="halo" cx="120" cy="112" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6dea3" stop-opacity=".45"/><stop offset="1" stop-color="#f6dea3" stop-opacity="0"/></radialGradient>
+</defs><circle cx="120" cy="112" r="60" fill="url(#halo)"/>
+<path d="M116 166C90 171 57 165 43 146C66 145 94 151 116 166Z" fill="url(#petale2)" stroke="url(#or)" stroke-width="3.2" stroke-linejoin="round" />
+<path d="M43 146C36 139 38 129 46 129C53 129 55 137 49 139" fill="none" stroke="url(#or)" stroke-width="3.2" stroke-linecap="round" />
+<path d="M116 166C90 171 57 165 43 146C66 145 94 151 116 166Z" fill="url(#petale2)" stroke="url(#or)" stroke-width="3.2" stroke-linejoin="round" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M43 146C36 139 38 129 46 129C53 129 55 137 49 139" fill="none" stroke="url(#or)" stroke-width="3.2" stroke-linecap="round" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M117 166C92 163 68 150 61 122C57 106 58 95 63 83C80 96 92 114 99 136C104 150 110 159 117 166Z" fill="url(#petale)" stroke="url(#or)" stroke-width="3.2" stroke-linejoin="round" />
+<path d="M117 166C92 163 68 150 61 122C57 106 58 95 63 83C80 96 92 114 99 136C104 150 110 159 117 166Z" fill="url(#petale)" stroke="url(#or)" stroke-width="3.2" stroke-linejoin="round" transform="matrix(-1 0 0 1 240 0)"/>
+<path d="M120 70C128 90 138 106 138 124C138 141 130 151 120 151C110 151 102 141 102 124C102 106 112 90 120 70Z" fill="url(#ame)" stroke="url(#or)" stroke-width="3.2"/></svg>
