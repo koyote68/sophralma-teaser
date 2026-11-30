@@ -6,20 +6,57 @@
 <title>Sophralma — Une sophrologie qui vous ressemble</title>
 <meta name="description" content="Sophralma, Magali Mouren, sophrologue à Carnoux-en-Provence et en visio : séances individuelles, Aroma Touch, ateliers et accompagnement des équipes.">
 <meta name="theme-color" content="#fbf8f2">
+<script>
+(function(){var t;try{t=localStorage.getItem('sophralma-mode')}catch(e){}
+if(t!=='clair'&&t!=='sombre-sauge'&&t!=='sombre-bleu'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'sombre-sauge':'clair'}
+if(t!=='clair')document.documentElement.setAttribute('data-theme',t);
+var c={clair:'#fbf8f2','sombre-sauge':'#1d2721','sombre-bleu':'#1f2c48'}[t];var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)})();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
 <style>
-body{margin:0;background:#fbf8f2}
-a{color:#4f6346}a:hover{color:#3a4a33}
+/* Modes d'affichage : clair (défaut), sombre sauge, sombre bleu */
+:root{--bg:#fbf8f2;--text:#4a4d40;--text-strong:#3a3d31;--title:#4f6346;--title-hover:#3a4a33;--gold:#c9a259;--gold-dark:#7a5d29;
+--hero-bg:radial-gradient(ellipse 60% 70% at 50% 0%, #fff4dc 0%, #fff4dc00 70%), radial-gradient(ellipse 40% 60% at 0% 100%, #e6ecdd 0%, #e6ecdd00 70%), radial-gradient(ellipse 40% 60% at 100% 100%, #e6ecdd 0%, #e6ecdd00 70%);
+--alt-bg:linear-gradient(180deg, #f3efe4 0%, #efeadc 100%);
+--contact-bg:radial-gradient(ellipse 50% 80% at 50% 100%, #fff4dc 0%, #fff4dc00 70%), linear-gradient(180deg, #f3efe4, #efeadc);
+--card-bg:linear-gradient(180deg, #ffffff 0%, #fbf7ee 100%);--card-border:#ece2cc;--card-line:#efe5cf;--pill-bg:linear-gradient(180deg, #fdf6e4, #f6ead0);--gold-line:#d6bd85;
+--btn-bg:linear-gradient(180deg, #ffffff, #f7f1e3);--btn-border:#e3d3ae;--muted:#6e6b5e;--title-glow:rgba(255,255,255,0.9);--sh:79,70,40;--star-edge:#fdfaf3;}
+:root[data-theme='sombre-sauge']{--bg:#1d2721;--text:#d3d8cb;--text-strong:#dde2d5;--title:#bfd0ae;--title-hover:#d6e3c8;--gold:#c9a259;--gold-dark:#ddba74;
+--hero-bg:radial-gradient(ellipse 60% 70% at 50% 0%, rgba(201,162,89,.18) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 40% 60% at 0% 100%, rgba(108,129,96,.30) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 40% 60% at 100% 100%, rgba(108,129,96,.30) 0%, rgba(0,0,0,0) 70%);
+--alt-bg:linear-gradient(180deg, #222e27 0%, #25322a 100%);
+--contact-bg:radial-gradient(ellipse 50% 80% at 50% 100%, rgba(201,162,89,.18) 0%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #222e27, #25322a);
+--card-bg:linear-gradient(180deg, #2c3b32 0%, #26332c 100%);--card-border:#3a4a3f;--card-line:#3a4a3f;--pill-bg:linear-gradient(180deg, #3b3a2b, #333024);--gold-line:#8c7445;
+--btn-bg:linear-gradient(180deg, #2e3d34, #28352e);--btn-border:#4a5a45;--muted:#9ba392;--title-glow:rgba(0,0,0,.35);--sh:0,0,0;--star-edge:#1d2721;}
+:root[data-theme='sombre-bleu']{--bg:#1f2c48;--text:#d5dae5;--text-strong:#e1e5ee;--title:#e9dfc4;--title-hover:#f5edd8;--gold:#c9a259;--gold-dark:#e0be78;
+--hero-bg:radial-gradient(ellipse 60% 70% at 50% 0%, rgba(201,162,89,.20) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 40% 60% at 0% 100%, rgba(95,120,175,.28) 0%, rgba(0,0,0,0) 70%), radial-gradient(ellipse 40% 60% at 100% 100%, rgba(95,120,175,.28) 0%, rgba(0,0,0,0) 70%);
+--alt-bg:linear-gradient(180deg, #243354 0%, #22304f 100%);
+--contact-bg:radial-gradient(ellipse 50% 80% at 50% 100%, rgba(201,162,89,.20) 0%, rgba(0,0,0,0) 70%), linear-gradient(180deg, #243354, #22304f);
+--card-bg:linear-gradient(180deg, #2d3d63 0%, #283758 100%);--card-border:#3b4c73;--card-line:#3b4c73;--pill-bg:linear-gradient(180deg, #3d3f49, #363842);--gold-line:#9c8350;
+--btn-bg:linear-gradient(180deg, #2d3d63, #283758);--btn-border:#4a5b80;--muted:#9ba5bb;--title-glow:rgba(0,0,0,.35);--sh:5,10,25;--star-edge:#1f2c48;}
+html.bascule body,html.bascule body *{transition:background-color .5s ease,color .5s ease,border-color .5s ease !important}
+.v-sombre-sauge,.v-sombre-bleu{display:none !important}
+:root[data-theme='sombre-sauge'] .v-clair,:root[data-theme='sombre-bleu'] .v-clair{display:none !important}
+:root[data-theme='sombre-sauge'] .v-sombre-sauge,:root[data-theme='sombre-bleu'] .v-sombre-bleu{display:block !important}
+.modes{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:6px;padding:5px;border-radius:30px;border:1px solid var(--gold-line);background:var(--btn-bg);box-shadow:0 6px 16px rgba(var(--sh),.22)}
+.modes button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,162,89,.55);display:grid;place-items:center;cursor:pointer;padding:0;transition:box-shadow .25s ease,transform .25s ease}
+.modes button:hover{transform:translateY(-1px)}
+.modes button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.modes svg{width:18px;height:18px;display:block}
+.modes button[aria-pressed='true']{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+@media (max-width: 480px){.modes{top:10px;right:10px}}
+@media (prefers-reduced-motion: reduce){html.bascule body,html.bascule body *{transition:none !important}.modes button:hover{transform:none}}
+body{margin:0;background:var(--bg)}
+a{color:var(--title)}a:hover{color:var(--title-hover)}
 .cta{transition:transform .25s ease, box-shadow .25s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(63,81,56,.38), inset 0 1px 0 rgba(255,255,255,.3) !important}
 .ghost{transition:transform .25s ease, box-shadow .25s ease}
 .ghost:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(154,118,56,.22) !important}
 .card{transition:transform .3s ease, box-shadow .3s ease}
-.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(79,70,40,.16), 0 4px 10px rgba(79,70,40,.06) !important}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(var(--sh),.16), 0 4px 10px rgba(var(--sh),.06) !important}
 @media (prefers-reduced-motion: reduce){.cta,.ghost,.card{transition:none}.cta:hover,.ghost:hover,.card:hover{transform:none}}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 @media (max-width: 900px){
@@ -40,117 +77,134 @@ a{color:#4f6346}a:hover{color:#3a4a33}
 </style>
 </head>
 <body>
-<div style="background: #fbf8f2; color: #3a3d31; font-family: 'Jost', system-ui, sans-serif; font-weight: 300; min-height: 100vh">
+<div style="background: var(--bg); color: var(--text-strong); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; min-height: 100vh; position: relative">
+<div class="modes" role="group" aria-label="Mode d'affichage">
+<button type="button" data-mode="clair" aria-pressed="true" aria-label="Mode clair" title="Mode clair" style="background:#fbf8f2;color:#7a5d29"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+<button type="button" data-mode="sombre-sauge" aria-pressed="false" aria-label="Mode sombre sauge" title="Mode sombre sauge" style="background:#2c3b32;color:#bfd0ae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4C10 4 5 8.5 5 15c0 1.8.5 3.3 1.2 4.5"/><path d="M19 4c0 9-4.5 14.5-11 14.5"/><path d="M6.2 19.5C8 15 11.5 11 15 8.5"/></svg></button>
+<button type="button" data-mode="sombre-bleu" aria-pressed="false" aria-label="Mode sombre bleu" title="Mode sombre bleu" style="background:#2d3d63;color:#e9dfc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M17 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/></svg></button>
+</div>
 
 
 
-<section style="background: radial-gradient(ellipse 60% 70% at 50% 0%, #fff4dc 0%, rgba(255,244,220,0) 70%), radial-gradient(ellipse 40% 60% at 0% 100%, #e6ecdd 0%, rgba(230,236,221,0) 70%), radial-gradient(ellipse 40% 60% at 100% 100%, #e6ecdd 0%, rgba(230,236,221,0) 70%)">
+<section style="background: var(--hero-bg)">
 <div style="max-width: 1100px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<img src="assets/logo-sophralma-horizontal.svg" alt="Sophralma, une sophrologie qui vous ressemble" style="width: 100%; max-width: 980px; height: auto; filter: drop-shadow(0 6px 14px rgba(79,70,40,0.12))">
-<h1 class="hero-title" style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 58px; line-height: 1.1; margin: 24px 0 0; max-width: 840px; color: #4f6346; text-shadow: 0 2px 12px rgba(255,255,255,0.9)">Un temps rien que pour vous, <em style="color: #7a5d29">dès maintenant</em>.</h1>
-<p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.3; color: #7a5d29; margin: 0">« Revenir à soi, écouter son corps, s'adapter. »</p>
-<p style="font-size: 19px; line-height: 1.7; color: #4a4d40; max-width: 640px; margin: 0">Des séances de sophrologie pensées pour vous. Pour respirer, relâcher les tensions et retrouver votre place, à votre rythme.</p>
+<img class="v-clair" src="assets/logo-sophralma-horizontal.svg" alt="Sophralma, une sophrologie qui vous ressemble" style="width: 100%; max-width: 980px; height: auto; filter: drop-shadow(0 6px 14px rgba(var(--sh),0.12))">
+<img class="v-sombre-sauge" loading="lazy" src="assets/logo-sophralma-horizontal-sombre-sauge.svg" alt="Sophralma, une sophrologie qui vous ressemble" style="width: 100%; max-width: 980px; height: auto; filter: drop-shadow(0 6px 14px rgba(var(--sh),0.12))">
+<img class="v-sombre-bleu" loading="lazy" src="assets/logo-sophralma-horizontal-sombre-bleu.svg" alt="Sophralma, une sophrologie qui vous ressemble" style="width: 100%; max-width: 980px; height: auto; filter: drop-shadow(0 6px 14px rgba(var(--sh),0.12))">
+<h1 class="hero-title" style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 58px; line-height: 1.1; margin: 24px 0 0; max-width: 840px; color: var(--title); text-shadow: 0 2px 12px var(--title-glow)">Un temps rien que pour vous, <em style="color: var(--gold-dark)">dès maintenant</em>.</h1>
+<p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.3; color: var(--gold-dark); margin: 0">« Revenir à soi, écouter son corps, s'adapter. »</p>
+<p style="font-size: 19px; line-height: 1.7; color: var(--text); max-width: 640px; margin: 0">Des séances de sophrologie pensées pour vous. Pour respirer, relâcher les tensions et retrouver votre place, à votre rythme.</p>
 </div>
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
 <div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d29">
-<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), #c9a259)"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg>L'esprit des séances<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, #c9a259, rgba(201,162,89,0))"></span></div></div>
+<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">
+<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg>L'esprit des séances<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div></div>
 <div class="pillars">
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; padding: 0 8px">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: #4f6346">Revenir à soi</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4a4d40">S'accorder un temps rien que pour soi. Revenir à son corps, à sa respiration, à la détente, et se recentrer sur ce que l'on ressent et ce que l'on vit.</p>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: var(--title)">Revenir à soi</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--text)">S'accorder un temps rien que pour soi. Revenir à son corps, à sa respiration, à la détente, et se recentrer sur ce que l'on ressent et ce que l'on vit.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; padding: 0 8px">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: #4f6346">Écouter son corps</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4a4d40">Notre corps nous parle, parfois il crie. Plutôt que de l'ignorer, nous pouvons l'écouter, l'aimer et lui faire confiance. C'est lui qui nous porte et nous fait avancer.</p>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: var(--title)">Écouter son corps</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--text)">Notre corps nous parle, parfois il crie. Plutôt que de l'ignorer, nous pouvons l'écouter, l'aimer et lui faire confiance. C'est lui qui nous porte et nous fait avancer.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; padding: 0 8px">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: #4f6346">S'adapter</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4a4d40">Partir de ce que l'on ressent pour s'adapter, et accueillir ce qui se présente avec plus de stabilité.</p>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0; color: var(--title)">S'adapter</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--text)">Partir de ce que l'on ressent pour s'adapter, et accueillir ce qui se présente avec plus de stabilité.</p>
 </div>
 </div>
 </section>
 
-<section id="offre" style="background: linear-gradient(180deg, #f3efe4 0%, #efeadc 100%); box-shadow: inset 0 12px 24px -16px rgba(79,70,40,0.18)">
+<section id="offre" style="background: var(--alt-bg); box-shadow: inset 0 12px 24px -16px rgba(var(--sh),0.18)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 52px">
 <div style="text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d29">
-<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), #c9a259)"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg>Ce qui vous attend<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, #c9a259, rgba(201,162,89,0))"></span></div>
+<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">
+<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg>Ce qui vous attend<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px">
-<article class="card" style="position: relative; background: linear-gradient(180deg, #ffffff 0%, #fbf7ee 100%); border: 1px solid #ece2cc; border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(79,70,40,0.10), 0 2px 6px rgba(79,70,40,0.05)">
-<img src="assets/icone-individuel.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(79,70,40,0.18))">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: #4f6346">Séances individuelles</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4a4d40">Un accompagnement entièrement personnalisé, dans mon espace d'accueil à Carnoux-en-Provence, ou en visio. Entre 45 minutes et 1 heure, sur rendez-vous.</p>
-<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #efe5cf; font-family: 'Cormorant Garamond', serif; font-size: 25px; color: #7a5d29">60 € la séance</p>
-<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" fill="#c9a259" stroke="#fdfaf3" stroke-width="1.4" paint-order="stroke"></path></svg>
+<article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
+<img src="assets/icone-individuel.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(var(--sh),0.18))">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Séances individuelles</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Un accompagnement entièrement personnalisé, dans mon espace d'accueil à Carnoux-en-Provence, ou en visio. Entre 45 minutes et 1 heure, sur rendez-vous.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--gold-dark)">60 € la séance</p>
+<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
-<article class="card" style="position: relative; background: linear-gradient(180deg, #ffffff 0%, #fbf7ee 100%); border: 1px solid #ece2cc; border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(79,70,40,0.10), 0 2px 6px rgba(79,70,40,0.05)">
-<img src="assets/icone-collectif.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(79,70,40,0.18))">
+<article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
+<img src="assets/icone-collectif.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(var(--sh),0.18))">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: #4f6346">Ateliers collectifs</h3>
-<span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; background: linear-gradient(180deg, #fdf6e4, #f6ead0); border: 1px solid #d6bd85; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d29">À venir</span>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Ateliers collectifs</h3>
+<span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; background: var(--pill-bg); border: 1px solid var(--gold-line); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">À venir</span>
 </div>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4a4d40">Des cycles de 4 séances autour d'un thème : mieux dormir, apprivoiser le stress, sophro-coloriage. Un moment à partager en petit groupe.</p>
-<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #efe5cf; font-size: 15px; color: #7a5d29">Prochainement : écrivez-moi à <a href="mailto:respire@sophralma.fr?subject=Ateliers%20collectifs%20Sophralma">respire@sophralma.fr</a> pour être prévenu·e.</p>
-<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" fill="#c9a259" stroke="#fdfaf3" stroke-width="1.4" paint-order="stroke"></path></svg>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Des cycles de 4 séances autour d'un thème : mieux dormir, apprivoiser le stress, sophro-coloriage. Un moment à partager en petit groupe.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-size: 15px; color: var(--gold-dark)">Prochainement : écrivez-moi à <a href="mailto:respire@sophralma.fr?subject=Ateliers%20collectifs%20Sophralma">respire@sophralma.fr</a> pour être prévenu·e.</p>
+<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
-<article class="card" style="position: relative; background: linear-gradient(180deg, #ffffff 0%, #fbf7ee 100%); border: 1px solid #ece2cc; border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(79,70,40,0.10), 0 2px 6px rgba(79,70,40,0.05)">
-<img src="assets/icone-huiles-essentielles.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(79,70,40,0.18))">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: #4f6346">Aroma Touch</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4a4d40">Une technique bien-être Aroma Touch à base d'huiles essentielles, pour prolonger la détente. En présentiel.</p>
-<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #efe5cf; font-family: 'Cormorant Garamond', serif; font-size: 25px; color: #7a5d29">70 € la séance</p>
-<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" fill="#c9a259" stroke="#fdfaf3" stroke-width="1.4" paint-order="stroke"></path></svg>
+<article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
+<img src="assets/icone-huiles-essentielles.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(var(--sh),0.18))">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Aroma Touch</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Une technique bien-être Aroma Touch à base d'huiles essentielles, pour prolonger la détente. En présentiel.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--gold-dark)">70 € la séance</p>
+<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
-<article class="card" style="position: relative; background: linear-gradient(180deg, #ffffff 0%, #fbf7ee 100%); border: 1px solid #ece2cc; border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(79,70,40,0.10), 0 2px 6px rgba(79,70,40,0.05)">
-<img src="assets/icone-equipes.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(79,70,40,0.18))">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: #4f6346">Pour les équipes</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4a4d40">Des pauses sophro au travail pour souffler ensemble et mieux traverser les périodes chargées.</p>
-<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #efe5cf; font-size: 15px; color: #7a5d29">Sur devis</p>
-<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" fill="#c9a259" stroke="#fdfaf3" stroke-width="1.4" paint-order="stroke"></path></svg>
+<article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
+<img src="assets/icone-equipes.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(var(--sh),0.18))">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Pour les équipes</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Des pauses sophro au travail pour souffler ensemble et mieux traverser les périodes chargées.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-size: 15px; color: var(--gold-dark)">Sur devis</p>
+<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
 </div>
 </div>
 </section>
 
 <section class="about" style="max-width: 1100px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
-<div class="about-photo" style="position: relative; flex: 1 1 300px; max-width: 380px; padding: 10px; border-radius: 190px 190px 22px 22px; border: 1px solid #d6bd85; box-shadow: 0 20px 44px rgba(79,70,40,0.16)">
+<div class="about-photo" style="position: relative; flex: 1 1 300px; max-width: 380px; padding: 10px; border-radius: 190px 190px 22px 22px; border: 1px solid var(--gold-line); box-shadow: 0 20px 44px rgba(var(--sh),0.16)">
 <img src="assets/photo-magali.jpg" alt="Magali Mouren, sophrologue" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 180px 180px 14px 14px; background: linear-gradient(180deg, #f6f1e5, #e7ecdf)">
-<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; left: 50%; bottom: -13px; margin-left: -13px; width: 26px; height: 26px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" fill="#c9a259" stroke="#fdfaf3" stroke-width="1.4" paint-order="stroke"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; left: 50%; bottom: -13px; margin-left: -13px; width: 26px; height: 26px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </div>
 <div class="about-text" style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 18px">
-<div class="stitle" style="display: flex; align-items: center; justify-content: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d29">
-<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), #c9a259)"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg>Qui suis-je<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, #c9a259, rgba(201,162,89,0))"></span></div>
-<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #4a4d40">Je suis Magali Mouren. Après de longues années auprès des tout-petits en crèche, j'ai choisi de me consacrer à la sophrologie, découverte il y a une vingtaine d'années. Je me forme à l'école de sophrologie d'Aubagne.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #4a4d40">J'ai appris à écouter mon corps, mes émotions, pour revenir à moi et avancer.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #4a4d40">C'est ce chemin que je vous propose : prendre le temps de revenir à vous, avec des outils simples (respiration, détente du corps, visualisation), pour une vie plus épanouie, une vie qui vous ressemble.</p>
+<div class="stitle" style="display: flex; align-items: center; justify-content: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">
+<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg>Qui suis-je<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: var(--text)">Je suis Magali Mouren. Après de longues années auprès des tout-petits en crèche, j'ai choisi de me consacrer à la sophrologie, découverte il y a une vingtaine d'années. Je me forme à l'école de sophrologie d'Aubagne.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: var(--text)">J'ai appris à écouter mon corps, mes émotions, pour revenir à moi et avancer.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: var(--text)">C'est ce chemin que je vous propose : prendre le temps de revenir à vous, avec des outils simples (respiration, détente du corps, visualisation), pour une vie plus épanouie, une vie qui vous ressemble.</p>
 <div style="display: flex; align-items: center; gap: 14px">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 23px; color: #7a5d29">Magali Mouren, sophrologue</p>
-<img src="assets/signature-m.svg" alt="Signature de Magali" style="display: block; width: 70px; height: auto; flex: none">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 23px; color: var(--gold-dark)">Magali Mouren, sophrologue</p>
+<img class="v-clair" src="assets/signature-m.svg" alt="Signature de Magali" style="display: block; width: 70px; height: auto; flex: none">
+<img class="v-sombre-sauge" loading="lazy" src="assets/signature-m-sombre-sauge.svg" alt="Signature de Magali" style="display: block; width: 70px; height: auto; flex: none">
+<img class="v-sombre-bleu" loading="lazy" src="assets/signature-m-sombre-bleu.svg" alt="Signature de Magali" style="display: block; width: 70px; height: auto; flex: none">
 </div>
 </div>
 </section>
 
-<section style="background: radial-gradient(ellipse 50% 80% at 50% 100%, #fff4dc 0%, rgba(255,244,220,0) 70%), linear-gradient(180deg, #f3efe4, #efeadc); box-shadow: inset 0 12px 24px -16px rgba(79,70,40,0.18)">
+<section style="background: var(--contact-bg); box-shadow: inset 0 12px 24px -16px rgba(var(--sh),0.18)">
 <div style="max-width: 900px; margin: 0 auto; padding: 96px 24px; text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
-<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d29">
-<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), #c9a259)"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg>Faisons connaissance<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" fill="#c9a259"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, #c9a259, rgba(201,162,89,0))"></span></div>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4a4d40">Carnoux-en-Provence, Aubagne, La Ciotat, Cassis, Roquefort-la-Bédoule, et partout en visio.</p>
+<div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">
+<span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg>Faisons connaissance<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--text)">Carnoux-en-Provence, Aubagne, La Ciotat, Cassis, Roquefort-la-Bédoule, et partout en visio.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 8px">
-<a class="ghost" href="mailto:respire@sophralma.fr" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: linear-gradient(180deg, #ffffff, #f7f1e3); border: 1px solid #e3d3ae; box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-mail.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">respire@sophralma.fr</a>
-<a class="ghost" href="tel:+33625279018" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: linear-gradient(180deg, #ffffff, #f7f1e3); border: 1px solid #e3d3ae; box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-telephone.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">06 25 27 90 18</a>
-<a class="ghost" href="https://www.instagram.com/magali.mouren.sophro" aria-label="Instagram @magali.mouren.sophro" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: linear-gradient(180deg, #ffffff, #f7f1e3); border: 1px solid #e3d3ae; box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/instagram.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">@magali.mouren.sophro</a>
+<a class="ghost" href="mailto:respire@sophralma.fr" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-mail.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">respire@sophralma.fr</a>
+<a class="ghost" href="tel:+33625279018" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-telephone.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">06 25 27 90 18</a>
+<a class="ghost" href="https://www.instagram.com/magali.mouren.sophro" aria-label="Instagram @magali.mouren.sophro" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/instagram.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">@magali.mouren.sophro</a>
 </div>
 </div>
 </section>
 
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 0"><div role="separator" style="display: flex; align-items: center; gap: 14px; width: 100%; margin: 0"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), #c9a259)"></span><img src="assets/logo-sophralma-symbole.svg" alt="" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 3px 6px rgba(79,70,40,0.15))"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, #c9a259, rgba(201,162,89,0))"></span></div></div>
-<footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #6e6b5e">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 0"><div role="separator" style="display: flex; align-items: center; gap: 14px; width: 100%; margin: 0"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><img src="assets/logo-sophralma-symbole.svg" alt="" style="width: 58px; height: 58px; flex: none; filter: drop-shadow(0 3px 6px rgba(var(--sh),0.15))"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div></div>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--muted)">
 <div>© 2026 Sophralma · Magali Mouren</div>
 <div>Mentions légales</div>
 </footer>
 </div>
+<script>
+(function(){var r=document.documentElement,b=document.querySelectorAll('.modes button'),c={clair:'#fbf8f2','sombre-sauge':'#1d2721','sombre-bleu':'#1f2c48'},tm;
+function marque(t){b.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-mode')===t?'true':'false')})}
+marque(r.getAttribute('data-theme')||'clair');
+b.forEach(function(x){x.addEventListener('click',function(){var t=x.getAttribute('data-mode');r.classList.add('bascule');clearTimeout(tm);tm=setTimeout(function(){r.classList.remove('bascule')},600);
+if(t==='clair')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
+document.querySelector('meta[name=theme-color]').setAttribute('content',c[t]);marque(t);try{localStorage.setItem('sophralma-mode',t)}catch(e){}})});})();
+</script>
 </body>
 </html>
