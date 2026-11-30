@@ -9,7 +9,8 @@ Page statique (HTML/CSS seuls, sans dépendance hormis les polices Google Fonts)
 - `assets/` :
   - `logo-sophralma-horizontal.svg` : logo or & sauge, signature « Une sophrologie qui vous ressemble »
   - `logo-sophralma-symbole.svg` : symbole lotus du séparateur de pied de page
-  - `signature-m.svg` : signature manuscrite « M »
+  - `signature-m.svg` : signature manuscrite « M » affichée sur la page (version sauge & or sans étoile)
+  - `signatures/` : les 4 versions finales de la signature « M », en SVG et PNG transparent : `signature-m-sans-etoile` (sauge & or, usage courant), `signature-m-sans-etoile-noir` (bas des dessins du livre de coloriage), `signature-m-avec-etoile` et `signature-m-avec-etoile-noir` (grands formats)
   - `photo-magali.jpg` : photo de la section « Qui suis-je »
   - `icone-individuel.svg`, `icone-collectif.svg`, `icone-huiles-essentielles.svg` (Aroma Touch), `icone-equipes.svg` : icônes des 4 cartes
   - `icone-mail.svg`, `icone-telephone.svg` : icônes de contact
