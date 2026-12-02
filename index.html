@@ -78,10 +78,50 @@ a{color:var(--title)}a:hover{color:var(--title-hover)}
 .copie-mail.visible{opacity:1;transform:translate(-50%,0)}
 .copie-mail small{display:block;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.copie-mail{transition:none}}
+/* Bandeau fixe : apparaît quand le grand logo sort de l'écran */
+html{scroll-behavior:smooth}
+:root{--bandeau-bg:rgba(251,248,242,.9)}
+:root[data-theme='sombre-sauge']{--bandeau-bg:rgba(29,39,33,.9)}
+:root[data-theme='sombre-bleu']{--bandeau-bg:rgba(31,44,72,.9)}
+.modes{position:fixed;z-index:31}
+.bandeau{position:fixed;top:0;left:0;right:0;z-index:30;height:64px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 140px 0 20px;background:var(--bandeau-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line);box-shadow:0 6px 18px rgba(var(--sh),.12);transform:translateY(-110%);transition:transform .35s ease}
+body.bandeau-on .bandeau{transform:none}
+body.bandeau-on .modes{top:12px;gap:5px;padding:4px;border-color:var(--btn-border);box-shadow:0 4px 12px rgba(154,118,56,.12)}
+body.bandeau-on .modes button{width:30px;height:30px}
+body.bandeau-on .modes svg{width:15px;height:15px}
+body.bandeau-on .modes button[aria-pressed='true']{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--gold)}
+.modes,.modes button,.modes svg{transition:top .35s ease,width .25s ease,height .25s ease,padding .25s ease,box-shadow .25s ease}
+.bandeau-logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.bandeau-logo img{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 4px rgba(var(--sh),.15))}
+.bandeau-nom{display:flex;flex-direction:column;line-height:1;min-width:0}
+.bandeau-nom strong{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:25px;letter-spacing:.22em;text-transform:uppercase;color:var(--title)}
+.bandeau-nom span{margin-top:5px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);white-space:nowrap}
+.bandeau-contact{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px 0 10px;box-sizing:border-box;border-radius:30px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--title);text-decoration:none;font-size:15px;white-space:nowrap;box-shadow:0 4px 12px rgba(154,118,56,.12);transition:transform .25s ease,box-shadow .25s ease}
+.bandeau-contact:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(154,118,56,.22)}
+.bandeau-contact img{width:28px;height:auto;display:block}
+#contact{scroll-margin-top:64px}
+@media (max-width: 600px){
+.bandeau{height:56px;padding:0 128px 0 12px;gap:10px}
+body.bandeau-on .modes{top:8px}
+.modes button{width:32px;height:32px}
+.bandeau-logo{gap:8px}
+.bandeau-logo img{width:36px;height:36px}
+.bandeau-nom span{display:none}
+.bandeau-nom strong{font-size:19px;letter-spacing:.12em}
+.bandeau-contact{width:40px;padding:0;justify-content:center}
+.bandeau-contact span{display:none}
+#contact{scroll-margin-top:56px}
+}
+@media (max-width: 360px){.bandeau-logo img{width:30px;height:30px}.bandeau-nom strong{font-size:17px;letter-spacing:.08em}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bandeau,.modes,.modes button,.modes svg,.bandeau-contact{transition:none}.bandeau-contact:hover{transform:none}}
 </style>
 </head>
 <body>
-<div style="background: var(--bg); color: var(--text-strong); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; min-height: 100vh; position: relative">
+<div id="haut" style="background: var(--bg); color: var(--text-strong); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; min-height: 100vh; position: relative">
+<header class="bandeau" aria-label="Sophralma" aria-hidden="true" inert>
+<a class="bandeau-logo" href="#haut" aria-label="Sophralma, retour en haut de la page"><img src="assets/logo-sophralma-symbole.svg" alt=""><span class="bandeau-nom"><strong>Sophralma</strong><span>Une sophrologie qui vous ressemble</span></span></a>
+<a class="bandeau-contact" href="#contact" aria-label="Me contacter"><img src="assets/icone-mail.svg" alt=""><span>Me contacter</span></a>
+</header>
 <div class="modes" role="group" aria-label="Mode d'affichage">
 <button type="button" data-mode="clair" aria-pressed="true" aria-label="Mode clair" title="Mode clair" style="background:#fbf8f2;color:#7a5d29"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
 <button type="button" data-mode="sombre-sauge" aria-pressed="false" aria-label="Mode sombre sauge" title="Mode sombre sauge" style="background:#2c3b32;color:#bfd0ae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4C10 4 5 8.5 5 15c0 1.8.5 3.3 1.2 4.5"/><path d="M19 4c0 9-4.5 14.5-11 14.5"/><path d="M6.2 19.5C8 15 11.5 11 15 8.5"/></svg></button>
@@ -183,7 +223,7 @@ a{color:var(--title)}a:hover{color:var(--title-hover)}
 </div>
 </section>
 
-<section style="background: var(--contact-bg); box-shadow: inset 0 12px 24px -16px rgba(var(--sh),0.18)">
+<section id="contact" style="background: var(--contact-bg); box-shadow: inset 0 12px 24px -16px rgba(var(--sh),0.18)">
 <div style="max-width: 900px; margin: 0 auto; padding: 96px 24px; text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
 <div class="stitle" style="display: flex; align-items: center; gap: 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">
 <span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(201,162,89,0), var(--gold))"></span><svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg>Faisons connaissance<svg aria-hidden="true" viewBox="0 0 20 20" style="width: 16px; height: 16px"><path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" style="fill:var(--gold)"></path></svg><span style="display: block; width: 80px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,162,89,0))"></span></div>
@@ -216,6 +256,13 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',c[t]);ma
 document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){var adr=a.getAttribute('href').slice(7).split('?')[0];
 function montre(){t.innerHTML='';t.appendChild(document.createTextNode('Adresse copiée : '+adr));var s=document.createElement('small');s.textContent="Si votre messagerie ne s'ouvre pas, collez-la dans un nouveau message.";t.appendChild(s);t.classList.add('visible');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('visible')},6000)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(adr).then(montre,function(){})}})})})();
+</script>
+<script>
+/* Bandeau : visible dès que le grand logo est sorti de l'écran */
+(function(){var b=document.querySelector('.bandeau'),t=document.querySelector('.hero-title'),on=null,rq=false;if(!b||!t)return;
+function maj(){rq=false;var h=b.offsetHeight||64,v=t.getBoundingClientRect().top<h;if(v===on)return;on=v;document.body.classList.toggle('bandeau-on',v);
+if(v){b.removeAttribute('inert');b.removeAttribute('aria-hidden')}else{b.setAttribute('inert','');b.setAttribute('aria-hidden','true')}}
+window.addEventListener('scroll',function(){if(!rq){rq=true;requestAnimationFrame(maj)}},{passive:true});window.addEventListener('resize',maj);maj();})();
 </script>
 </body>
 </html>
