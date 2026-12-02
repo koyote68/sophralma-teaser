@@ -74,6 +74,10 @@ a{color:var(--title)}a:hover{color:var(--title-hover)}
 .stitle > span{display:none !important}
 .hero-title{font-size:36px !important}
 }
+.copie-mail{position:fixed;left:50%;bottom:24px;z-index:20;max-width:calc(100% - 32px);box-sizing:border-box;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:12px 22px;border-radius:30px;border:1px solid var(--gold-line);background:var(--bg);color:var(--text-strong);font-family:'Jost',system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:center;box-shadow:0 10px 26px rgba(var(--sh),.22);transition:opacity .3s ease,transform .3s ease}
+.copie-mail.visible{opacity:1;transform:translate(-50%,0)}
+.copie-mail small{display:block;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.copie-mail{transition:none}}
 </style>
 </head>
 <body>
@@ -187,7 +191,7 @@ a{color:var(--title)}a:hover{color:var(--title-hover)}
 <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 8px">
 <a class="ghost" href="mailto:respire@sophralma.fr" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-mail.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">respire@sophralma.fr</a>
 <a class="ghost" href="tel:+33625279018" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/icone-telephone.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">06 25 27 90 18</a>
-<a class="ghost" href="https://www.instagram.com/magali.mouren.sophro" aria-label="Instagram @magali.mouren.sophro" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/instagram.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">@magali.mouren.sophro</a>
+<a class="ghost" href="https://www.instagram.com/magali.mouren.sophro" target="_blank" rel="noopener" aria-label="Instagram @magali.mouren.sophro" style="display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 30px; background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: 0 6px 16px rgba(154,118,56,0.12); text-decoration: none; font-size: 17px"><img src="assets/instagram.svg" alt="" style="width: 38px; height: auto; flex: none; display: block">@magali.mouren.sophro</a>
 </div>
 </div>
 </section>
@@ -205,6 +209,13 @@ marque(r.getAttribute('data-theme')||'clair');
 b.forEach(function(x){x.addEventListener('click',function(){var t=x.getAttribute('data-mode');r.classList.add('bascule');clearTimeout(tm);tm=setTimeout(function(){r.classList.remove('bascule')},600);
 if(t==='clair')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
 document.querySelector('meta[name=theme-color]').setAttribute('content',c[t]);marque(t);try{localStorage.setItem('sophralma-mode',t)}catch(e){}})});})();
+</script>
+<script>
+/* Clic sur une adresse e-mail : la messagerie s'ouvre si l'appareil en a une, et l'adresse est copiée au cas où */
+(function(){var t=document.createElement('div'),tm;t.className='copie-mail';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){var adr=a.getAttribute('href').slice(7).split('?')[0];
+function montre(){t.innerHTML='';t.appendChild(document.createTextNode('Adresse copiée : '+adr));var s=document.createElement('small');s.textContent="Si votre messagerie ne s'ouvre pas, collez-la dans un nouveau message.";t.appendChild(s);t.classList.add('visible');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('visible')},6000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(adr).then(montre,function(){})}})})})();
 </script>
 </body>
 </html>
