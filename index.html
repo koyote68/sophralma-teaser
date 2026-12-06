@@ -127,14 +127,39 @@ body.bandeau-on .modes{top:8px}
 }
 @media (max-width: 360px){.bandeau-logo img{width:30px;height:30px}.bandeau-nom strong{font-size:17px;letter-spacing:.08em}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bandeau,.modes,.modes button,.modes svg,.bandeau-contact{transition:none}.bandeau-contact:hover{transform:none}}
+/* Boutons « Réserver » (prise de rendez-vous Cal.com) */
+:root{--resa-bg:linear-gradient(180deg,#6f8763 0%,#4f6346 100%);--resa-text:#fffaf0;--resa-border:rgba(201,162,89,.7);--resa-sh:63,81,56}
+:root[data-theme='sombre-sauge'],:root[data-theme='sombre-bleu']{--resa-bg:linear-gradient(180deg,#dcbb78 0%,#c9a259 100%);--resa-text:#2b2a20;--resa-border:rgba(255,244,220,.45);--resa-sh:0,0,0}
+.resa{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border-radius:30px;border:1px solid var(--resa-border);background:var(--resa-bg);color:var(--resa-text);font-family:'Jost',system-ui,sans-serif;font-weight:400;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(var(--resa-sh),.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
+.resa:hover,.resa:focus-visible{color:var(--resa-text);transform:translateY(-2px);box-shadow:0 12px 26px rgba(var(--resa-sh),.38),inset 0 1px 0 rgba(255,255,255,.3)}
+.resa:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.resa-rond{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffdf7,#f6efdf);box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1px rgba(201,162,89,.45)}
+.resa-rond img{width:33px;height:auto;display:block}
+.resa-haut{position:fixed;top:14px;right:160px;z-index:31;height:48px;padding:0 20px 0 9px;font-size:16px;letter-spacing:.04em}
+body.bandeau-on .resa-haut{opacity:0;pointer-events:none;transform:translateY(-8px)}
+.bandeau-resa{flex:none;min-height:40px;padding:0 18px 0 8px;font-size:15px;box-shadow:0 4px 12px rgba(var(--resa-sh),.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.bandeau-resa + .bandeau-contact{margin-left:0}
+.bandeau-resa .resa-rond{width:30px;height:30px}.bandeau-resa .resa-rond img{width:28px}
+.bandeau-resa{margin-left:auto}
+.resa-offre{min-height:56px;padding:0 32px 0 26px;font-size:18px;letter-spacing:.04em}
+.resa-offre{padding:0 32px 0 9px}.resa-offre .resa-rond{width:42px;height:42px}.resa-offre .resa-rond img{width:39px}
+@media (max-width: 600px){
+.resa-haut{top:10px;right:136px;height:42px;padding:0 14px 0 6px;font-size:15px}
+.bandeau-resa{min-height:40px;padding:0 14px 0 6px;font-size:14px}
+}
+@media (max-width: 520px){.bandeau-nom{display:none}}
+@media (max-width: 380px){.resa-haut span,.bandeau-resa span{display:none}.resa-haut,.bandeau-resa{width:42px;padding:0}}
+@media (prefers-reduced-motion: reduce){.resa{transition:none}.resa:hover{transform:none}}
 </style>
 </head>
 <body>
 <div id="haut" style="background: var(--bg); color: var(--text-strong); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; min-height: 100vh; position: relative">
 <header class="bandeau" aria-label="Sophralma" aria-hidden="true" inert>
 <a class="bandeau-logo" href="#haut" aria-label="Sophralma, retour en haut de la page"><img src="assets/logo-sophralma-symbole.svg" alt=""><span class="bandeau-nom"><strong>Sophralma</strong><span>Une sophrologie qui vous ressemble</span></span></a>
+<a class="resa bandeau-resa" href="https://cal.com/magali-sophrologue" target="_blank" rel="noopener" aria-label="Réserver une séance (nouvel onglet)"><span class="resa-rond"><img src="assets/icone-calendrier.svg" alt=""></span><span>Réserver</span></a>
 <a class="bandeau-contact" href="#contact" aria-label="Me contacter"><img src="assets/icone-mail.svg" alt=""><span>Me contacter</span></a>
 </header>
+<a class="resa resa-haut" href="https://cal.com/magali-sophrologue" target="_blank" rel="noopener" aria-label="Réserver une séance (nouvel onglet)"><span class="resa-rond"><img src="assets/icone-calendrier.svg" alt=""></span><span>Réserver</span></a>
 <div class="modes" role="group" aria-label="Mode d'affichage">
 <button type="button" data-mode="clair" aria-pressed="true" aria-label="Mode clair" title="Mode clair" style="background:#fbf8f2;color:#7a5d29"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
 <button type="button" data-mode="sombre-sauge" aria-pressed="false" aria-label="Mode sombre sauge" title="Mode sombre sauge" style="background:#2c3b32;color:#bfd0ae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4C10 4 5 8.5 5 15c0 1.8.5 3.3 1.2 4.5"/><path d="M19 4c0 9-4.5 14.5-11 14.5"/><path d="M6.2 19.5C8 15 11.5 11 15 8.5"/></svg></button>
@@ -191,11 +216,11 @@ body.bandeau-on .modes{top:8px}
 <article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
 <img src="assets/icone-collectif.svg" alt="" style="width: 96px; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(var(--sh),0.18))">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Ateliers collectifs</h3>
-<span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; background: var(--pill-bg); border: 1px solid var(--gold-line); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">À venir</span>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; margin: 0; color: var(--title)">Séances collectives</h3>
+<span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; background: var(--pill-bg); border: 1px solid var(--gold-line); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark)">Dès le 12 janvier</span>
 </div>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Des cycles de 4 séances autour d'un thème : mieux dormir, apprivoiser le stress, sophro-coloriage. Un moment à partager en petit groupe.</p>
-<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-size: 15px; color: var(--gold-dark)">Prochainement : écrivez-moi à <a href="mailto:respire@sophralma.fr?subject=Ateliers%20collectifs%20Sophralma">respire@sophralma.fr</a> pour être prévenu·e.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--text)">Un moment de sophrologie à partager en petit groupe de 6 personnes au plus, en visio. Le mardi à 19 h 30, le jeudi à 12 h 30 et le samedi à 10 h 45, pendant 45 minutes.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--gold-dark)">15 € par personne</p>
 <svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
 <article class="card" style="position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px 20px 8px 20px; padding: 34px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 30px rgba(var(--sh),0.10), 0 2px 6px rgba(var(--sh),0.05)">
@@ -212,6 +237,10 @@ body.bandeau-on .modes{top:8px}
 <p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--card-line); font-size: 15px; color: var(--gold-dark)">Sur devis</p>
 <svg aria-hidden="true" viewBox="0 0 20 20" style="position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(154,118,56,0.35))"><path d="M10 0.5Q11.2 8.8 19.5 10Q11.2 11.2 10 19.5Q8.8 11.2 0.5 10Q8.8 8.8 10 0.5Z" style="fill:var(--gold);stroke:var(--star-edge)" stroke-width="1.4" paint-order="stroke"></path></svg>
 </article>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-top: 8px">
+<a class="resa resa-offre" href="https://cal.com/magali-sophrologue" target="_blank" rel="noopener" aria-label="Réserver une séance (nouvel onglet)"><span class="resa-rond"><img src="assets/icone-calendrier.svg" alt=""></span><span>Réserver</span></a>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Choisissez votre séance et votre créneau en ligne, en quelques clics.</p>
 </div>
 </div>
 </section>
